@@ -226,7 +226,7 @@
  var scheduled = false;
  function updateHeader() {
   scheduled = false;
-  var show = hero ? hero.getBoundingClientRect().bottom <= 100 : window.scrollY > 40;
+  var show = hero ? hero.getBoundingClientRect().bottom <= 100 : true;
   if (!show && header.classList.contains('is-scrolled')) {
    var active = document.activeElement;
    if (header.contains(active) && !active.closest('.masthead__burger')) {

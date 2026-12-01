@@ -1,0 +1,60 @@
+/* One shared filled masthead, with bounded spacing on extended displays. */
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled {
+ --nav-height:96px; height:var(--nav-height); min-height:0; width:100%;
+ background:#fff; color:#343432;
+}
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__inner {
+ display:grid; grid-template-columns:44px clamp(160px,15vw,200px) minmax(0,1fr);
+ grid-template-rows:1fr; align-items:center; align-content:center;
+ width:100%; max-width:1520px; height:var(--nav-height); min-height:0;
+ margin-inline:auto; padding:12px clamp(24px,3vw,48px); gap:24px;
+}
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__burger {
+ display:grid !important; position:static; grid-column:1; grid-row:1;
+ grid-template-columns:28px; grid-template-rows:1px 1px; gap:8px;
+ align-content:center; justify-content:center; min-width:44px; width:44px;
+ height:44px; min-height:44px; margin:0; padding:0; color:#343432;
+}
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__burger > span {
+ position:static; display:block; width:28px; height:1px; margin:0; background:currentColor; transform:none;
+}
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__burger b { display:none; }
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__logo {
+ grid-column:2; grid-row:1; display:block; visibility:visible; width:100%; margin:0; justify-self:start;
+}
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__logo img {
+ display:block; width:100%; height:auto; max-height:68px; object-fit:contain; filter:brightness(0);
+}
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__nav {
+ display:flex; grid-column:3; grid-row:1; align-items:center; justify-content:space-between;
+ flex-wrap:nowrap; width:100%; max-width:880px; min-width:0; justify-self:end;
+ gap:clamp(16px,2vw,40px); padding:0; margin:0; border:0;
+}
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__nav a,
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__nav a[data-contact-page] {
+ display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 4px;
+ font-family:var(--font-label),Arial,sans-serif !important; font-size:13px; line-height:1.4;
+ font-weight:400; letter-spacing:.12em; white-space:nowrap; text-transform:none;
+ color:#343432; text-shadow:none;
+}
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__social,
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__cta { display:none; }
+body:is(.home,.shared-nav-page) > header.masthead.is-scrolled :focus-visible { outline:2px solid #605e4a; outline-offset:4px; }
+body.shared-nav-page:not(.album-page):not(.folio-landing) { padding-top:96px; }
+@media(max-width:1023px) {
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled { --nav-height:124px; }
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__inner {
+  grid-template-columns:44px minmax(0,1fr) 44px; grid-template-rows:56px 44px;
+  gap:0 16px; padding:12px 24px; max-width:800px;
+ }
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__logo { width:150px; justify-self:center; }
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__logo img { max-height:54px; }
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__nav { grid-column:1 / -1; grid-row:2; gap:12px; max-width:none; }
+ body.shared-nav-page:not(.album-page):not(.folio-landing) { padding-top:124px; }
+}
+@media(max-width:480px) {
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__inner { padding-inline:16px; }
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__nav { gap:4px; }
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__nav a,
+ body:is(.home,.shared-nav-page) > header.masthead.is-scrolled .masthead__nav a[data-contact-page] { font-size:11px; letter-spacing:.07em; padding-inline:2px; }
+}
