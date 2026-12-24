@@ -1,0 +1,114 @@
+/* Album pages: editorial story layout.
+   Desktop measures sit on a 1200px canvas, phone measures on a 390px canvas.
+   One layout unit (--u) is 1px at those widths and scales with the page. */
+body.album-page.shared-nav-page { padding-top:0; background:#fff !important; }
+.album-story { background:#fff; color:#666; container-type:inline-size; overflow-x:clip; }
+.album-story > * { --u:min(1px,calc(100cqw / 1200)); }
+
+/* Navigation over the opening photograph */
+.album-page .masthead:not(.is-scrolled) { background:transparent; border:0; box-shadow:none; height:190px; }
+.album-page .masthead:not(.is-scrolled) .masthead__inner { display:flex; flex-direction:column; justify-content:start; align-items:center; gap:16px; padding:30px 24px; height:auto; }
+.album-page .masthead:not(.is-scrolled) .masthead__logo { width:220px; margin:0; visibility:visible; }
+.album-page .masthead:not(.is-scrolled) .masthead__logo img { width:100%; max-height:80px; filter:brightness(0) invert(1) !important; }
+.album-page .masthead:not(.is-scrolled) .masthead__nav { display:flex; justify-content:center; gap:34px; padding:0; border:0; }
+.album-page .masthead:not(.is-scrolled) .masthead__nav a { display:inline-flex; color:#fff; min-height:44px; align-items:center; font-size:12px; letter-spacing:.14em; text-transform:uppercase; text-shadow:0 1px 8px #0009; }
+.album-page .masthead:not(.is-scrolled) .masthead__burger,.album-page .masthead:not(.is-scrolled) .masthead__social,.album-page .masthead:not(.is-scrolled) .masthead__cta { display:none !important; }
+
+/* Opening photograph */
+.album-hero { position:relative; isolation:isolate; display:flex; align-items:end; height:100svh; min-height:560px; color:#fff; overflow:hidden; }
+.album-hero img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:var(--focus,50% 50%); }
+.album-hero::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(#0005,#0001 35%,#0001 50%,#0009); }
+.album-hero__words { width:100%; padding:0 6.8% 130px; text-align:left; }
+.album-hero__words > p { margin:0 0 4px; font-family:'Silk Serif Extra Light Italic',Didot,serif !important; font-size:clamp(36px,3.82vw,62px); line-height:1.05; }
+.album-hero h1 { margin:0 0 20px; font-family:'Silk Serif Extra Light',Didot,serif !important; font-size:clamp(48px,5.2vw,86px); line-height:1.05; letter-spacing:0; text-align:left; text-transform:uppercase; color:#fff !important; }
+.album-hero__words > span,.album-about__label { font-family:'Mr Eaves Mod Regular',Arial,sans-serif !important; font-size:12px; line-height:1.8; letter-spacing:.15em; text-transform:uppercase; }
+
+/* About, with the first photograph overlapping the next section */
+.album-about { background:#f8f6f3; padding:106px 0 0; }
+.album-about__label { margin:0 0 34px; text-align:center; font-size:13px; }
+.album-about h2 { max-width:983px; padding:0 24px; margin:0 auto; font-size:clamp(30px,3.4vw,48px); line-height:1.35; text-align:center; text-transform:uppercase; }
+.album-about__credit { margin:10px auto 0; text-align:center; font-family:'Silk Serif Light',Didot,serif !important; font-size:clamp(20px,2.1vw,30px); line-height:1.7; color:#666; }
+.album-about__credit span { color:#8f7a66; }
+.album-about__note { width:calc(1200 * var(--u)); height:calc(519 * var(--u)); margin:110px auto 0; padding:calc(83 * var(--u)) 0 0 calc(109 * var(--u)); }
+.album-about__note p { width:calc(370 * var(--u)); margin:0 0 20px; font-size:18px; line-height:1.7; }
+
+/* Photographs placed on the canvas: --x --y --w --h desktop, --mx --my --mw --mh phone */
+.album-edit { display:block; margin:0; padding:0; max-width:none; }
+.album-canvas { position:relative; width:calc(1200 * var(--u)); height:calc(var(--ch) * var(--u)); margin:0 auto; }
+.album-canvas .album-frame { position:absolute; margin:0; left:calc(var(--x) * var(--u)); top:calc(var(--y) * var(--u)); width:calc(var(--w) * var(--u)); height:calc(var(--h) * var(--u)); }
+.album-page .album-canvas .work-image,.album-page .album-band .work-image { display:block; width:100%; height:100%; padding:0; background:#f2f0ec; overflow:hidden; }
+.album-page .album-canvas .work-image img { display:block; width:100%; height:100%; max-height:none; object-fit:cover; object-position:var(--focus,50% 50%); }
+
+/* Full-width horizontal photographs that glide as the page scrolls */
+.album-band { position:relative; margin:0; width:100%; height:calc(775 * var(--u)); overflow:hidden; background:#f2f0ec; }
+.album-page .album-band .work-image { position:relative; }
+.album-page .album-band img { position:absolute; inset:0; width:100%; height:100%; max-height:none; object-fit:cover; object-position:var(--focus,50% 50%); }
+.album-page .album-band.album-parallax-active img { top:calc(-1 * var(--album-overscan,0px)); height:calc(100% + 2 * var(--album-overscan,0px)); transform:translate3d(0,var(--album-drift,0px),0); will-change:transform; }
+
+/* Full story slider */
+.album-slider { display:flex; flex-direction:column; align-items:center; padding:110px 0 90px; border-top:1px solid #e8e5e1; text-align:center; overflow:hidden; }
+.album-slider__top { display:grid; justify-items:center; gap:4px; margin-bottom:34px; }
+.album-slider__controls { order:-1; display:flex; gap:22px; }
+.album-slider__controls button { display:inline-flex; align-items:center; gap:14px; min-height:44px; padding:0 6px; border:0; background:none; color:#867259; font:11px/1.8 'Futura PT Demi',Arial,sans-serif !important; letter-spacing:.2em; text-transform:uppercase; cursor:pointer; }
+.album-slider__controls svg { width:46px; height:14px; fill:none; stroke:currentColor; stroke-width:1; }
+.album-slider__hint { display:none; margin:0; font-size:15px; }
+.album-slider__open { min-height:44px; padding:8px 8px 4px; border:0; border-bottom:1px solid #b9ab9b; background:none; color:#666; font:16px/1.8 'Mr Eaves Mod Regular',Arial,sans-serif !important; letter-spacing:.02em; text-transform:uppercase; cursor:pointer; }
+.album-strip { --strip:min(calc(739 * var(--u)),84svh); position:relative; width:100%; height:var(--strip); display:flex; gap:10px; overflow-x:auto; }
+.album-strip figure { flex:none; margin:0; height:100%; }
+.album-page .album-strip .work-image { display:block; height:100%; padding:0; background:#f2f0ec; }
+.album-page .album-strip img { display:block; height:var(--strip); width:auto; max-width:none; max-height:none; object-fit:cover; -webkit-user-drag:none; user-select:none; }
+.album-strip.is-slider { display:block; overflow:hidden; cursor:grab; touch-action:pan-y; }
+.album-strip.is-slider.is-dragging { cursor:grabbing; }
+.album-strip.is-slider figure { position:absolute; top:0; left:0; will-change:transform; }
+.album-strip .work-image:focus-visible { outline:3px solid #fff !important; outline-offset:-7px !important; box-shadow:inset 0 0 0 4px #82725c; }
+.album-strip .work-image:focus-visible::after { content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 4px #82725c; }
+.album-slider__index { display:inline-flex; align-items:center; min-height:44px; margin-top:42px; border-bottom:1px solid #b9ab9b; color:#867259; font:11px/1.8 'Futura PT Demi',Arial,sans-serif !important; letter-spacing:.2em; text-transform:uppercase; }
+
+/* More stories and inquiry */
+.album-pagination { max-width:1150px; margin:auto; padding:45px 24px 80px; display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; text-align:center; }
+.album-pagination > a { display:flex; flex-direction:column; justify-content:center; gap:14px; min-height:44px; }
+.album-pagination small,.album-invitation > a { font-family:'Mr Eaves Mod Regular',Arial,sans-serif !important; font-size:11px; line-height:1.6; letter-spacing:.15em; text-transform:uppercase; }
+.album-pagination span { font:30px/1.2 'Silk Serif Light',Didot,serif; }
+.album-invitation { background:#f8f6f3; padding:90px 24px; text-align:center; }
+.album-invitation h2 { font-size:clamp(36px,4vw,58px); font-weight:400; margin:0 0 28px; line-height:1.15; }
+.album-invitation p { font-size:20px; line-height:1.5; margin-bottom:26px; }
+.album-invitation > a { display:inline-flex; align-items:center; min-height:44px; border-bottom:1px solid #aaa; padding:10px; }
+.album-page main a:focus-visible,.album-page main button:focus-visible { outline:2px solid #82725c; outline-offset:5px; }
+
+@media(max-width:767px) {
+ .album-story > * { --u:calc(100cqw / 390); }
+ .album-page .masthead:not(.is-scrolled) { height:180px; }
+ .album-page .masthead:not(.is-scrolled) .masthead__inner { padding:22px 16px; gap:12px; }
+ .album-page .masthead:not(.is-scrolled) .masthead__logo { width:180px; }
+ .album-page .masthead:not(.is-scrolled) .masthead__nav { gap:18px; flex-wrap:wrap; width:100%; }
+ .album-page .masthead:not(.is-scrolled) .masthead__nav a { font-size:10px; letter-spacing:.08em; min-height:36px; }
+ .album-hero { height:min(148vw,100svh); min-height:0; }
+ .album-hero img { object-position:var(--focus-phone,50% 50%); }
+ .album-hero__words { padding:0 14px 48px; }
+ .album-hero__words > p { font-size:28px; line-height:1.2; }
+ .album-hero h1 { margin-bottom:8px; font-size:30px; line-height:1.2; }
+ .album-about { padding:64px 30px 40px; }
+ .album-about__label { margin-bottom:18px; font-size:12px; }
+ .album-about h2 { padding:0; font-size:27px; }
+ .album-about__credit { margin-top:4px; font-size:17px; }
+ .album-about__note { width:auto; height:auto; margin:30px 0 0; padding:0; }
+ .album-about__note p { width:auto; margin-bottom:16px; font-size:17px; line-height:1.6; }
+ .album-canvas { width:100%; height:calc(var(--mch) * var(--u)); overflow:hidden; }
+ .album-canvas .album-frame { left:calc(var(--mx) * var(--u)); top:calc(var(--my) * var(--u)); width:calc(var(--mw) * var(--u)); height:calc(var(--mh) * var(--u)); }
+ .album-band { height:calc(284 * var(--u)); }
+ .album-slider { padding:48px 0 46px; }
+ .album-slider__top { gap:12px; margin-bottom:20px; }
+ .album-slider__open { font-size:14px !important; }
+ .album-slider__hint { display:block; }
+ .album-strip { --strip:calc(236 * var(--u)); gap:12px; }
+ .album-slider__controls { order:0; align-self:stretch; justify-content:space-between; margin:20px 24px 0; }
+ .album-slider__controls button { flex-direction:column; gap:4px; }
+ .album-slider__controls svg { order:-1; }
+ .album-slider__index { margin-top:26px; }
+ .album-pagination { align-items:start; gap:25px 16px; padding:25px 20px 55px; }
+ .album-pagination span { font-size:25px; }
+ .album-invitation { padding:60px 24px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .album-page .album-band.album-parallax-active img { top:0; height:100%; transform:none; will-change:auto; }
+}
